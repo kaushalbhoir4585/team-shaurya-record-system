@@ -909,3 +909,68 @@ section {
         padding: 18px;
     }
 }
+/* =====================================================
+   ENTRANCE LOGO FLIGHT OVERLAY
+===================================================== */
+
+.intro-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    pointer-events: none;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.intro-backdrop {
+    position: absolute;
+    inset: 0;
+    background: #07111f;
+    transition: opacity 0.8s ease;
+}
+
+.flying-logo {
+    position: fixed;
+    width: 140px;
+    height: 140px;
+    object-fit: contain;
+    z-index: 10000;
+    border-radius: 16px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%) scale(0.7);
+    opacity: 0;
+    filter: drop-shadow(0 0 25px rgba(243, 156, 18, 0.55));
+    animation: logoEnterGlow 0.9s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+    transition: all 0.9s cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+@keyframes logoEnterGlow {
+    0% {
+        opacity: 0;
+        transform: translate(-50%, -50%) scale(0.6);
+        filter: drop-shadow(0 0 0px rgba(243, 156, 18, 0));
+    }
+    100% {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+        filter: drop-shadow(0 0 35px rgba(243, 156, 18, 0.75));
+    }
+}
+
+#navbar-logo.hidden-temp {
+    opacity: 0;
+}
+
+.intro-overlay.fade-bg .intro-backdrop {
+    opacity: 0;
+}
+
+@media (max-width: 576px) {
+    .flying-logo {
+        width: 104px;
+        height: 104px;
+        filter: drop-shadow(0 0 18px rgba(243, 156, 18, 0.55));
+    }
+}
