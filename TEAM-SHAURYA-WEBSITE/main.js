@@ -114,5 +114,50 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
     });
+    /* ---------------------------------------------
+       Entrance Logo Flight (Once Per Session)
+    --------------------------------------------- */
+
+    const overlay = document.getElementById("intro-overlay");
+    const flyingLogo = document.getElementById("flying-logo");
+    const targetLogo = document.getElementById("navbar-logo");
+
+    if (overlay && flyingLogo && targetLogo) {
+        if (sessionStorage.getItem("teamShauryaIntroPlayed")) {
+            overlay.remove();
+        } else {
+            sessionStorage.setItem("teamShauryaIntroPlayed", "true");
+            targetLogo.classList.add("hidden-temp");
+
+            window.addEventListener("load", function () {
+                setTimeout(function () {
+                    const rect = targetLogo.getBoundingClientRect();
+
+                    if (rect.width === 0 || rect.height === 0) {
+                        targetLogo.classList.remove("hidden-temp");
+                        overlay.remove();
+                        return;
+                    }
+
+                    flyingLogo.style.animation = "none";
+                    flyingLogo.style.opacity = "1";
+                    flyingLogo.style.filter = "none";
+
+                    flyingLogo.style.left = rect.left + "px";
+                    flyingLogo.style.top = rect.top + "px";
+                    flyingLogo.style.width = rect.width + "px";
+                    flyingLogo.style.height = rect.height + "px";
+                    flyingLogo.style.transform = "translate(0, 0) scale(1)";
+
+                    overlay.classList.add("fade-bg");
+                }, 1200);
+
+                setTimeout(function () {
+                    targetLogo.classList.remove("hidden-temp");
+                    overlay.remove();
+                }, 2150);
+            }, { once: true });
+        }
+    }
 
 });
